@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمود وآية | Love Tower ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:'Cairo',sans-serif;
+ color:#fff;
+ background:linear-gradient(145deg,#11182f,#30203c,#6d3d5b);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+header{
+ text-align:center;
+ padding:16px 10px;
+}
+
+header h1{
+ margin:0;
+ font-size:clamp(23px,4vw,38px);
+ color:#ffd5e5;
+ text-shadow:0 0 20px #ff80ad;
+}
+
+header p{margin:3px;color:#f6dce9}
+
+.layout{
+ max-width:1450px;
+ margin:auto;
+ padding:10px 18px 30px;
+ display:grid;
+ grid-template-columns:minmax(150px,1fr) minmax(300px,700px) minmax(150px,1fr);
+ gap:18px;
+ align-items:center;
+}
+
+.side{
+ text-align:center;
+}
+
+.side img{
+ width:100%;
+ max-height:440px;
+ object-fit:cover;
+ border-radius:22px;
+ border:3px solid #ffc2d8;
+ box-shadow:0 0 25px #ff8bb655;
+}
+
+.side h3{
+ color:#ffd2e3;
+ text-shadow:0 0 12px #ff6d9c;
+}
+
+.game-box{
+ position:relative;
+ overflow:hidden;
+ border:3px solid #ffc5dc;
+ border-radius:22px;
+ box-shadow:0 0 35px #ff75aa55;
+ background:#1b2440;
+}
+
+canvas{
+ display:block;
+ width:100%;
+ height:auto;
+ aspect-ratio:700/650;
+}
+
+.hud{
+ position:absolute;
+ top:12px;
+ left:12px;
+ right:12px;
+ display:flex;
+ justify-content:space-between;
+ pointer-events:none;
+ gap:8px;
+}
+
+.hud span{
+ background:#271b39cc;
+ border:1px solid #ffc4da;
+ border-radius:14px;
+ padding:5px 12px;
+ font-weight:bold;
+ font-size:14px;
+}
+
+.overlay{
+ position:absolute;
+ inset:0;
+ background:#111629dd;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:20px;
+ z-index:5;
+}
+
+.overlay h2{
+ color:#ffd2e3;
+ font-size:clamp(23px,4vw,34px);
+ margin:5px;
+}
+
+.overlay p{line-height:1.9;color:#ffe6ef}
+
+button{
+ font-family:inherit;
+ border:0;
+ border-radius:30px;
+ padding:12px 25px;
+ margin:6px;
+ background:linear-gradient(120deg,#ff639a,#bd65d8);
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+ box-shadow:0 5px 18px #ff5b9b55;
+ transition:.2s;
+}
+
+button:hover{transform:scale(1.05)}
+
+#message{
+ text-align:center;
+ color:#ffe0eb;
+ font-size:19px;
+ font-weight:bold;
+ min-height:40px;
+ margin:14px 0;
+}
+
+.controls{
+ display:flex;
+ justify-content:center;
+ gap:25px;
+ margin:10px auto;
+ direction:ltr;
+}
+
+.controls button{
+ width:75px;
+ height:65px;
+ font-size:25px;
+ touch-action:none;
+ user-select:none;
+}
+
+.bottom{
+ text-align:center;
+ color:#fbd9e8;
+ padding:10px;
+}
+
+@media(max-width:850px){
+ .layout{
+  grid-template-columns:1fr;
+  max-width:650px;
+ }
+ .side{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  align-items:center;
+ }
+ .side img{
+  width:45%;
+  max-height:180px;
+ }
+ .side h3{font-size:14px}
+}
+
+.online-panel{
+  max-width:700px;margin:10px auto 18px;padding:14px;
+  text-align:center;background:#271b39cc;border:1px solid #ffc4da;
+  border-radius:18px;box-shadow:0 0 20px #ff75aa33;
+}
+.online-panel h3{margin:0 0 8px;color:#ffd2e3}
+.online-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.online-panel input{
+  min-width:150px;max-width:220px;padding:10px 12px;border-radius:22px;
+  border:1px solid #ffc4da;background:#fff;color:#271b39;
+  font:inherit;text-align:center
+}
+.online-panel button{margin:4px;padding:9px 18px}
+#onlineStatus{margin:8px 0 0;color:#ffe0eb;font-size:14px}
+#inviteLink{display:none;margin-top:8px;direction:ltr;word-break:break-all;color:#ffd2e3}
+
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>❤️ Love Tower ❤️</h1>
+ <p>رحلة محمود وآية في عالم الحب والشتاء ❄️</p>
+</header>
+
+
+<div class="online-panel">
+  <h3>💞 العبوا مع بعض أونلاين</h3>
+  <div class="online-actions">
+    <button id="createRoomBtn">إنشاء غرفة ❤️</button>
+    <input id="roomCodeInput" type="text" maxlength="8" placeholder="كود الغرفة">
+    <button id="joinRoomBtn">دخول الغرفة</button>
+  </div>
+  <div id="onlineStatus">جهّزوا الغرفة عشان تلعبوا سوا 💗</div>
+  <div id="inviteLink"></div>
+</div>
+
+<div class="layout">
+
+ <div class="side">
+  <div>
+   <img src="couple1.jpg" alt="ذكريات محمود وآية">
+   <h3>بحبك يا آية ❤️</h3>
+  </div>
+ </div>
+
+ <main>
+  <div class="game-box">
+
+   <canvas id="game" width="700" height="650"></canvas>
+
+   <div class="hud">
+    <span>⭐ <b id="score">0</b></span>
+    <span>🏆 <b id="best">0</b></span>
+    <span>❤️ <b id="hearts">0</b></span>
+   </div>
+
+   <div class="overlay" id="startScreen">
+    <h2>أهلًا يا أميرتي ❤️</h2>
+    <p>
+     العبي يلا ي حبيبتي <br>
+      ي عيوني انت  ي روحي اي العيون الحلوة اللي بصالي دي بقا و الصوابع الحلوة اللي
+      بتلعب دي كده مفيش بوسة ل بابا حبيبك 🫠💗💗🐻<br>
+     بحبك اوي يا اية ❤️🫂
+    </p>
+    <button onclick="startGame()">ابدئي اللعب يا حبيبتي ❤️</button>
+   </div>
+
+   <div class="overlay" id="gameOver" style="display:none">
+    <h2> 😅🫂💗 خسرتي طب اضحكي يا روحي </h2>
+    <p>انتهت المحاولة، لكن الحب ملوش نهاية!  
+      سيبك م كلام ده تعالي في حضني 🫠❤️🫂
+    </p>
+    <h2>⭐ <span id="finalScore">0</span></h2>
+    <button onclick="startGame()">حاولي من جديد ❤️</button>
+   </div>
+
+  </div>
+
+  <div class="controls">
+   <button id="left">⬅️</button>
+   <button id="right">➡️</button>
+  </div>
+
+  <div class="music-player">
+  <button id="musicBtn" onclick="toggleMusic()">
+    🎵 شغّلي موسيقانا يا روح بابا 
+  </button>
+  <p id="musicName">موسيقى محمود وآية ❤️</p>
+  <audio id="loveMusic" preload="none"></audio>
+</div>
+
+  <div id="message">محمود بيحب آية ❤️</div>
+ </main>
+
+ <div class="side">
+  <div>
+   <img src="couple2.jpg" alt="صورة الحب">
+   <h3>إنتِ أجمل حاجة في حياتي 💕</h3>
+  </div>
+ </div>
+
+</div>
+
+<div class="bottom">
+ صُنعت بكل الحب من محمود إلى آية ❤️<br>
+ Every jump is a little closer to you.
+</div>
+
+<script>
+const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+const girlImage = new Image();
+girlImage.src = "girl.png";
+
+const stageImage3 = new Image();
+stageImage3.src = "stage3.png";
+
+const stageImage4 = new Image();
+stageImage4.src = "stage4.png";
+
+const W=700,H=650;
+
+let player,platforms,particles;
+let cameraY,score,hearts,best;
+let running=false;
+let animationId;
+let lastTime=0;
+let difficulty=0;
+let keys={left:false,right:false};
+let messageIndex=0;
+let remotePlayers = {};
+let platformSeed = 2463534242;
+function platformRandom(){ platformSeed = (platformSeed * 1664525 + 1013904223) >>> 0; return platformSeed / 4294967296; }
+function setPlatformSeed(value){ let h=216_613_6261; for(const ch of String(value)){ h ^= ch.charCodeAt(0); h = Math.imul(h,16777619); } platformSeed = h >>> 0; }
+
+const messages=[
+ "محمود بيحب آية ❤️",
+ "بحبك يا روحي 💗",
+ "إنتِ أجمل صدفة في حياتي",
+ "كل لحظة معاكي عيد ❤️",
+ "آية، إنتِ عالمي الجميل",
+ "بحبك أكتر كل يوم 💕",
+ "قلبي اختارك إنتِ وبس"
+];
+
+best=Number(localStorage.getItem("ayaBest")||0);
+document.getElementById("best").textContent=best;
+
+const palettes=[
+ ["#172746","#526d91","#dcecff"],
+ ["#30213f","#895b82","#f9c8dc"],
+ ["#193b45","#588d91","#d4f7f2"],
+ ["#283052","#6872a0","#e2ddff"],
+ ["#482b4d","#a35c8d","#ffd5e8"]
+];
+
+const stageImage = new Image();
+stageImage.src = "stage.jpg";
+
+const stageImage2 = new Image();
+stageImage2.src = "stage2.jpg";
+
+function rand(min,max){
+ return Math.random()*(max-min)+min;
+}
+
+function makePlatform(y,first=false){
+ return {
+  x:first?W/2-65:(platformRandom()*(W-150)+20),
+  y,
+  w:first?130:(platformRandom()*40+85),
+  h:13,
+  type:platformRandom()<.12?"moving":"normal",
+  direction:platformRandom()<.5?1:-1,
+  heart:platformRandom()<.22,
+  collected:false
+ };
+}
+
+function reset(){
+ score=0;
+ hearts=0;
+ difficulty=0;
+ cameraY=0;
+
+ player={
+  x:W/2-17,
+  y:530,
+  w:34,
+  h:43,
+  vx:0,
+  vy:-850
+ };
+
+ platforms=[];
+ particles=[];
+
+ platforms.push(makePlatform(590,true));
+
+ for(let y=480;y>-950;y-=(platformRandom()*30+95)){
+  platforms.push(makePlatform(y));
+ }
+
+ updateHUD();
+}
+
+function updateHUD(){
+ document.getElementById("score").textContent=Math.floor(score);
+ document.getElementById("hearts").textContent=hearts;
+ document.getElementById("best").textContent=best;
+}
+
+function startGame(){
+ cancelAnimationFrame(animationId);
+ document.getElementById("startScreen").style.display="none";
+ document.getElementById("gameOver").style.display="none";
+
+ reset();
+ running=true;
+ lastTime=performance.now();
+ animationId=requestAnimationFrame(loop);
+}
+
+function endGame(){
+ if(!running)return;
+ running=false;
+
+ cancelAnimationFrame(animationId);
+
+ document.getElementById("finalScore").textContent=Math.floor(score);
+ document.getElementById("gameOver").style.display="flex";
+}
+
+function jump(){
+ player.vy=-850-difficulty*8;
+}
+
+function update(dt){
+ if(!running)return;
+
+ const oldBottom=player.y+player.h;
+
+ // الحركة الأفقية
+ const speed=390;
+
+ if(keys.left)player.vx=-speed;
+ else if(keys.right)player.vx=speed;
+ else player.vx*=0.82;
+
+ player.x+=player.vx*dt;
+
+ // ارتداد عند جدران البرج
+ if(player.x<0){
+  player.x=0;
+  player.vx=Math.abs(player.vx)*0.7;
+ }
+
+ if(player.x+player.w>W){
+  player.x=W-player.w;
+  player.vx=-Math.abs(player.vx)*0.7;
+ }
+
+ // الجاذبية
+ player.vy+=1900*dt;
+ player.y+=player.vy*dt;
+
+ // المنصات المتحركة
+ for(const p of platforms){
+  if(p.type==="moving"){
+   p.x+=p.direction*(100+difficulty*7)*dt;
+
+   if(p.x<0){
+    p.x=0;
+    p.direction=1;
+   }
+
+   if(p.x+p.w>W){
+    p.x=W-p.w;
+    p.direction=-1;
+   }
+  }
+ }
+
+ // القفز التلقائي عند الهبوط على منصة
+ if(player.vy>0){
+  for(const p of platforms){
+   const newBottom=player.y+player.h;
+
+   if(
+    oldBottom<=p.y+5 &&
+    newBottom>=p.y &&
+    player.x+player.w>p.x &&
+    player.x<p.x+p.w
+   ){
+    player.y=p.y-player.h;
+    jump();
+
+    if(p.heart&&!p.collected){
+     p.collected=true;
+     hearts++;
+     score+=50;
+     createParticles(player.x+player.w/2,player.y,"❤️");
+    }
+    break;
+   }
+  }
+ }
+
+ // متابعة الكاميرا
+ if(player.y-cameraY<290){
+  cameraY=player.y-290;
+ }
+
+ // حساب الارتفاع
+ score=Math.max(score,Math.max(0,-cameraY));
+
+ difficulty=Math.min(20,score/500);
+
+ // توليد منصات جديدة فوق الشاشة
+ let highest=Infinity;
+
+ for(const p of platforms){
+  highest=Math.min(highest,p.y);
+ }
+
+ while(highest>cameraY-850){
+  highest-=rand(
+   Math.max(100,115+difficulty*2),
+   Math.max(130,150+difficulty*3)
+  );
+
+  platforms.push(makePlatform(highest));
+ }
+
+ platforms=platforms.filter(p=>p.y-cameraY<H+100);
+
+ // تحديث الجسيمات
+ for(const particle of particles){
+  particle.y+=particle.vy*dt;
+  particle.life-=dt;
+ }
+
+ particles=particles.filter(p=>p.life>0);
+
+ // تحديث الرقم القياسي
+ if(Math.floor(score)>best){
+  best=Math.floor(score);
+  localStorage.setItem("ayaBest",best);
+ }
+
+ updateHUD();
+
+ // الخسارة عند السقوط أسفل الشاشة
+ if(player.y-cameraY>H+80){
+  endGame();
+ }
+}
+
+function createParticles(x,y,symbol){
+ for(let i=0;i<9;i++){
+  particles.push({
+   x:x+rand(-20,20),
+   y:y+rand(-10,10),
+   vy:rand(-150,-30),
+   life:1,
+   symbol
+  });
+ }
+}
+
+function drawBackground(){
+ const stage=Math.floor(score/700)%palettes.length;
+ const colors=palettes[stage];
+
+ const gradient=ctx.createLinearGradient(0,0,0,H);
+ gradient.addColorStop(0,colors[0]);
+ gradient.addColorStop(1,colors[1]);
+
+ ctx.fillStyle=gradient;
+ ctx.fillRect(0,0,W,H);
+
+ if(stage===3 && stageImage3.complete && stageImage3.naturalWidth>0){
+ ctx.drawImage(stageImage3,0,0,W,H);
+}
+
+if(stage===4 && stageImage4.complete && stageImage4.naturalWidth>0){
+ ctx.drawImage(stageImage4,0,0,W,H);
+}
+
+ if(stage===1 && stageImage2.complete && stageImage2.naturalWidth>0){
+ ctx.drawImage(stageImage2,0,0,W,H);
+}
+
+ if(stage===2 && stageImage.complete && stageImage.naturalWidth>0){
+ ctx.drawImage(stageImage,0,0,W,H);
+}
+
+ // نجوم
+ for(let i=0;i<65;i++){
+  const x=(i*137)%W;
+  const y=(i*89+cameraY*.2)%H;
+
+  ctx.fillStyle="rgba(255,255,255,.65)";
+  ctx.beginPath();
+  ctx.arc(x,y,1.5,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // الثلج
+ ctx.fillStyle=colors[2];
+
+ for(let i=0;i<35;i++){
+  const x=(i*83+Math.sin(i)*25)%W;
+  const y=(i*113+performance.now()*.025)%H;
+
+  ctx.beginPath();
+  ctx.arc(x,y,rand(1,2),0,Math.PI*2);
+  ctx.fill();
+ }
+
+ // القمر
+ ctx.fillStyle="#fff0d5";
+ ctx.beginPath();
+ ctx.arc(580,95,35,0,Math.PI*2);
+ ctx.fill();
+}
+
+function drawPlatforms(){
+ for(const p of platforms){
+  const y=p.y-cameraY;
+
+  if(y<-40||y>H+40)continue;
+
+  ctx.fillStyle=p.type==="moving"?"#ff9bc3":"#d8f4ff";
+
+  ctx.shadowColor="#ffffff";
+  ctx.shadowBlur=12;
+
+  ctx.beginPath();
+  ctx.roundRect(p.x,y,p.w,p.h,8);
+  ctx.fill();
+
+  ctx.shadowBlur=0;
+
+  if(p.heart&&!p.collected){
+   ctx.font="23px Arial";
+   ctx.fillText("❤️",p.x+p.w/2-12,y-18);
+  }
+ }
+}
+
+let girlFrame = 0;
+let lastGirlChange = 0;
+
+function drawPlayer(){
+ const x=player.x;
+ const y=player.y-cameraY;
+
+ const now=performance.now();
+
+ if(now-lastGirlChange>=30000){
+  girlFrame=(girlFrame+1)%16;
+  lastGirlChange=now;
+ }
+
+ ctx.save();
+
+ if(girlImage.complete && girlImage.naturalWidth>0){
+  const frameWidth=girlImage.width/4;
+  const frameHeight=girlImage.height/4;
+
+  const col=girlFrame%4;
+  const row=Math.floor(girlFrame/4);
+
+  ctx.drawImage(
+   girlImage,
+   col*frameWidth,
+   row*frameHeight,
+   frameWidth,
+   frameHeight,
+   x-15,y-10,65,65
+  );
+ }
+
+ ctx.restore();
+}
+
+function drawParticles(){
+ for(const p of particles){
+  ctx.globalAlpha=Math.max(0,p.life);
+  ctx.font="19px Arial";
+  ctx.fillText(p.symbol,p.x,p.y-cameraY);
+ }
+ ctx.globalAlpha=1;
+}
+
+
+function drawRemotePlayers(){
+  for(const [uid,other] of Object.entries(remotePlayers)){
+    if(!other || !other.playing || !Number.isFinite(other.x) || !Number.isFinite(other.y)) continue;
+    const x=other.x, y=other.y-cameraY;
+    if(y < -100 || y > H+100) continue;
+    ctx.save();
+    ctx.globalAlpha=.88;
+    if(girlImage.complete && girlImage.naturalWidth>0){
+      const fw=girlImage.width/4, fh=girlImage.height/4;
+      ctx.drawImage(girlImage,0,0,fw,fh,x-15,y-10,65,65);
+    } else {
+      ctx.fillStyle="#ffb6d5";ctx.beginPath();ctx.arc(x+17,y+18,18,0,Math.PI*2);ctx.fill();
+    }
+    ctx.fillStyle="#fff";ctx.font="bold 13px Cairo";ctx.textAlign="center";
+    ctx.fillText(other.name || "آية ❤️",x+17,y-14);
+    ctx.restore();
+  }
+}
+
+function draw(){
+ drawBackground();
+ drawPlatforms();
+ drawPlayer();
+ drawParticles();
+
+ ctx.fillStyle="#ffffffaa";
+ ctx.font="14px Cairo";
+ ctx.textAlign="center";
+ ctx.fillText("LOVE TOWER ❄️",W/2, H-12);
+}
+
+function loop(time){
+ if(!running)return;
+
+ const dt=Math.min((time-lastTime)/1000,.025);
+ lastTime=time;
+
+ update(dt);
+ draw();
+
+ if(running){
+  animationId=requestAnimationFrame(loop);
+ }
+}
+
+// لوحة المفاتيح
+window.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight","a","d","A","D"].includes(e.key)){
+  e.preventDefault();
+ }
+
+ if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A"){
+  keys.left=true;
+ }
+
+ if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){
+  keys.right=true;
+ }
+});
+
+window.addEventListener("keyup",e=>{
+ if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")keys.left=false;
+ if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")keys.right=false;
+});
+
+function bindButton(id,direction){
+ const button=document.getElementById(id);
+
+ button.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  keys[direction]=true;
+  button.setPointerCapture(e.pointerId);
+ });
+
+ button.addEventListener("pointerup",()=>{
+  keys[direction]=false;
+ });
+
+ button.addEventListener("pointercancel",()=>{
+  keys[direction]=false;
+ });
+
+ button.addEventListener("lostpointercapture",()=>{
+  keys[direction]=false;
+ });
+}
+
+bindButton("left","left");
+bindButton("right","right");
+
+window.addEventListener("blur",()=>{
+ keys.left=false;
+ keys.right=false;
+});
+
+// رسائل الحب
+setInterval(()=>{
+ messageIndex=(messageIndex+1)%messages.length;
+ document.getElementById("message").textContent=messages[messageIndex];
+},150000);
+
+// رسم شاشة البداية
+reset();
+draw();
+
+
+// واجهة بسيطة تسمح لوحدة Firebase بقراءة حالة اللعبة ورسم اللاعب الآخر
+window.LoveTower = {
+  getLocalState: () => ({
+    x: player ? player.x : W/2-17,
+    y: player ? player.y : 530,
+    score: Number(score || 0),
+    playing: !!running
+  }),
+  setRemotePlayers: (players) => { remotePlayers = players || {}; },
+  setRoomSeed: (seed) => setPlatformSeed(seed),
+  getRunning: () => !!running
+};
+
+// ===== LOVE MUSIC PLAYER =====
+
+const playlist = [
+  "music/song1.mp3",
+  "music/song2.mp3",
+  "music/song3.mp3"
+];
+
+let currentSong = 0;
+let musicPlaying = false;
+
+const audio = document.getElementById("loveMusic");
+const musicBtn = document.getElementById("musicBtn");
+const musicName = document.getElementById("musicName");
+
+function playSong(index) {
+  if (!playlist.length) return;
+
+  currentSong = index % playlist.length;
+  audio.src = playlist[currentSong];
+
+  audio.play()
+    .then(() => {
+      musicPlaying = true;
+      musicBtn.textContent = "⏸️ إيقاف الموسيقى";
+      musicName.textContent =
+        `أغنيتنا رقم ${currentSong + 1} ❤️`;
+    })
+    .catch(() => {
+      musicPlaying = false;
+      musicName.textContent =
+        "تعذر التشغيل، تأكد من ملفات الموسيقى.";
+    });
+}
+
+function toggleMusic() {
+  if (musicPlaying) {
+    audio.pause();
+    musicPlaying = false;
+    musicBtn.textContent = "▶️ استكملي موسيقانا";
+  } else if (audio.src) {
+    audio.play()
+      .then(() => {
+        musicPlaying = true;
+        musicBtn.textContent = "⏸️ إيقاف الموسيقى";
+      });
+  } else {
+    playSong(0);
+  }
+}
+
+// الانتقال للأغنية التالية تلقائياً
+audio.addEventListener("ended", () => {
+  playSong((currentSong + 1) % playlist.length);
+});
+
+// التعامل مع أخطاء الملفات
+audio.addEventListener("error", () => {
+  musicPlaying = false;
+  musicName.textContent = "تعذر تحميل الأغنية 💗";
+  musicBtn.textContent = "▶️ بحبك اوي ي روحيي";
+});
+
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getDatabase, ref, set, get, onValue, onDisconnect, remove } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCAWa5oNeCX5lgqBS9ChoCa8laAxeOBvFM",
+  authDomain: "nice-game-23.firebaseapp.com",
+  databaseURL: "https://nice-game-23-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "nice-game-23",
+  storageBucket: "nice-game-23.firebasestorage.app",
+  messagingSenderId: "275423991277",
+  appId: "1:275423991277:web:d0739e6176122143f0c3e4",
+  measurementId: "G-PQHHNDWJFM"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const statusEl = document.getElementById("onlineStatus");
+const codeInput = document.getElementById("roomCodeInput");
+const inviteEl = document.getElementById("inviteLink");
+const createBtn = document.getElementById("createRoomBtn");
+const joinBtn = document.getElementById("joinRoomBtn");
+
+let currentRoom = null;
+let playersListener = null;
+let publishTimer = null;
+let currentUid = null;
+
+function setStatus(message){ statusEl.textContent = message; }
+
+function makeRoomCode(){
+  return Math.random().toString(36).slice(2,8).toUpperCase();
+}
+
+async function enterRoom(code){
+  code = String(code || "").trim().toUpperCase();
+  if(!/^[A-Z0-9]{4,8}$/.test(code)){
+    setStatus("اكتب كود غرفة صحيح ❤️");
+    return;
+  }
+  try{
+    const roomRef = ref(db, `rooms/${code}`);
+    const roomSnap = await get(roomRef);
+    if(!roomSnap.exists()){
+      setStatus("الغرفة دي مش موجودة، راجع الكود 💗");
+      return;
+    }
+    if(currentRoom && currentUid){
+      await remove(ref(db, `rooms/${currentRoom}/players/${currentUid}`));
+    }
+    currentRoom = code;
+    window.LoveTower?.setRoomSeed(code);
+    codeInput.value = code;
+    inviteEl.style.display = "block";
+    const link = `${location.origin}${location.pathname}#room=${code}`;
+    inviteEl.textContent = "رابط الدعوة: " + link;
+    try{ await navigator.clipboard.writeText(link); }catch(e){}
+    const playerRef = ref(db, `rooms/${code}/players/${currentUid}`);
+    await set(playerRef, {
+      name: currentUid === roomSnap.child("owner").val() ? "محمود ❤️" : "آية 💗",
+      x: 333, y: 530, score: 0, playing: false, joinedAt: Date.now()
+    });
+    await onDisconnect(playerRef).remove();
+    if(playersListener) playersListener();
+    playersListener = onValue(ref(db, `rooms/${code}/players`), snap=>{
+      const all = snap.val() || {};
+      const others = {};
+      for(const [uid,data] of Object.entries(all)){
+        if(uid !== currentUid) others[uid] = data;
+      }
+      window.LoveTower?.setRemotePlayers(others);
+      const count = Object.keys(all).length;
+      setStatus(count > 1 ? "❤️ إنتوا الاتنين في نفس الغرفة! ابدأوا اللعب." : "الغرفة جاهزة، مستنيين اللاعب التاني 💞");
+    });
+    if(publishTimer) clearInterval(publishTimer);
+    publishTimer = setInterval(()=>{
+      if(!currentRoom || !currentUid || !window.LoveTower) return;
+      const state = window.LoveTower.getLocalState();
+      set(ref(db, `rooms/${currentRoom}/players/${currentUid}`), {
+        name: currentUid === roomSnap.child("owner").val() ? "محمود ❤️" : "آية 💗",
+        ...state,
+        updatedAt: Date.now()
+      }).catch(err=>setStatus("مشكلة في الاتصال: " + err.message));
+    }, 120);
+  }catch(error){
+    console.error(error);
+    setStatus("حصل خطأ في الاتصال. تأكد من إعدادات Firebase: " + error.message);
+  }
+}
+
+createBtn.addEventListener("click", async ()=>{
+  createBtn.disabled = true;
+  try{
+    const code = makeRoomCode();
+    await set(ref(db, `rooms/${code}`), {
+      owner: currentUid,
+      createdAt: Date.now(),
+      players: {}
+    });
+    await enterRoom(code);
+    setStatus("اتعملت الغرفة ❤️ ابعت رابط الدعوة لآية.");
+  }catch(error){
+    console.error(error);
+    setStatus("مش قادرين ننشئ الغرفة: " + error.message);
+  }finally{ createBtn.disabled = false; }
+});
+
+joinBtn.addEventListener("click", ()=>enterRoom(codeInput.value));
+
+try{
+  const credential = await signInAnonymously(auth);
+  currentUid = credential.user.uid;
+  setStatus("اتصلنا بـ Firebase بنجاح ❤️ اعمل غرفة أو ادخل بكود.");
+  const match = location.hash.match(/room=([A-Z0-9]{4,8})/i);
+  if(match){
+    codeInput.value = match[1].toUpperCase();
+    setStatus("لقيت رابط دعوة، اضغط دخول الغرفة ❤️");
+  }
+}catch(error){
+  console.error(error);
+  setStatus("تعذر تسجيل الدخول: " + error.message);
+}
+</script>
+
+</body>
+</html>
